@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   scan:
-    uses: st0o0/github-workflows/.github/workflows/security.yml@v1.0.0
+    uses: st0o0/github-workflows/.github/workflows/security.yml@910b3216ef0b321eec4af7eca7fd2430f23eaedf # v1.0.0
     with:
       scan-type: fs
     permissions:
