@@ -52,7 +52,7 @@ jobs:
           --source https://api.nuget.org/v3/index.json
           --skip-duplicate ./packages/*.nupkg
       - name: Attach .nupkg to GitHub Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3
         with:
           tag_name: v${{ needs.release-please.outputs.version }}
           files: ./packages/*.nupkg
