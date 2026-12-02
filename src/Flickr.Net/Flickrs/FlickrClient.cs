@@ -67,6 +67,7 @@ public sealed partial class FlickrClient : IFlickrClient
     internal string ReplaceUrl { get; init; } = "https://up.flickr.com/services/replace/";
     internal string AuthUrl { get; init; } = "https://www.flickr.com/services/auth/";
     internal Uri BaseUri { get; init; } = new("https://api.flickr.com/services/rest/");
+    internal TimeProvider TimeProvider { get; init; } = TimeProvider.System;
 
     /// <inheritdoc />
     public IFlickrActivity Activity => this;

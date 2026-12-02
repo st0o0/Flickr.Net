@@ -74,7 +74,7 @@ public sealed partial class FlickrClient : IFlickrUpload
     {
         var authHeader = FlickrResponder.OAuthCalculateAuthHeader(parameters);
 
-        var boundary = "FLICKR_MIME_" + DateTime.UtcNow.ToString("yyyyMMddHHmmss", DateTimeFormatInfo.InvariantInfo);
+        var boundary = "FLICKR_MIME_" + TimeProvider.GetUtcNow().ToString("yyyyMMddHHmmss", DateTimeFormatInfo.InvariantInfo);
 
         using var content = CreateUploadData(imageStream, fileName, progress, parameters, boundary, cancellationToken);
 

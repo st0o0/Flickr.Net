@@ -130,7 +130,7 @@ public sealed partial class FlickrClient : IFlickrOAuth
     /// <returns></returns>
     private Dictionary<string, string> OAuthGetBasicParameters()
     {
-        var oauthtimestamp = UtilityMethods.DateToUnixTimestamp(DateTime.UtcNow);
+        var oauthtimestamp = UtilityMethods.DateToUnixTimestamp(TimeProvider.GetUtcNow().UtcDateTime);
         var oauthnonce = Guid.NewGuid().ToString("N");
 
         Dictionary<string, string> parameters = new()
