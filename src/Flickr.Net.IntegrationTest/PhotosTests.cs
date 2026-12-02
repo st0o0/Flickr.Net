@@ -32,7 +32,12 @@ public class PhotosTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
         using var client = fixture.CreateClient();
         var result = await client.Photos.GetInfoAsync("p1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("p1", (string)result.Id);
+        Assert.Equal("abc", result.Secret);
+        Assert.Equal("Test Photo", result.Title.Content);
+        Assert.Equal("desc", result.Description.Content);
+        Assert.Equal("user1", (string)result.Owner!.Id);
+        Assert.Equal("testuser", result.Owner.Username);
     }
 
     [Fact]
@@ -58,6 +63,8 @@ public class PhotosTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
 
         using var client = fixture.CreateClient();
         await client.Photos.DeleteAsync("p1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.delete", ("photo_id", "p1"));
     }
 
     [Fact]
@@ -68,6 +75,8 @@ public class PhotosTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
 
         using var client = fixture.CreateClient();
         await client.Photos.AddTagAsync("p1", ["landscape", "sunset"], cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.addTags", ("photo_id", "p1"), ("tags", "landscape,sunset"));
     }
 
     [Fact]
@@ -78,6 +87,8 @@ public class PhotosTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
 
         using var client = fixture.CreateClient();
         await client.Photos.SetMetaAsync("p1", "New Title", "New Description", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.setMeta", ("photo_id", "p1"), ("title", "New Title"), ("description", "New Description"));
     }
 
     [Fact]
@@ -91,6 +102,10 @@ public class PhotosTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
         using var client = fixture.CreateClient();
         var result = await client.Photos.GetExifAsync("p1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("p1", (string)result.Id);
+        var exif = Assert.Single(result.Exifs!);
+        Assert.Equal("EXIF", exif.TagSpace);
+        Assert.Equal("Make", exif.Tag);
+        Assert.Equal("Canon", exif.Raw.Content);
     }
 }

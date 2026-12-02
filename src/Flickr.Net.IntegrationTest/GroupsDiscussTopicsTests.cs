@@ -19,6 +19,8 @@ public class GroupsDiscussTopicsTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateAuthenticatedClient();
         await client.GroupsDiscussTopics.TopicsAddAsync("group1", "Subject", "Message", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.groups.discuss.topics.add", ("group_id", "group1"), ("subject", "Subject"), ("message", "Message"));
     }
 
     [Fact]
@@ -43,6 +45,6 @@ public class GroupsDiscussTopicsTests : IClassFixture<WireMockFixture>
         using var client = _fixture.CreateClient();
         var result = await client.GroupsDiscussTopics.TopicsGetInfoAsync("t1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("Test Topic", result.Subject);
     }
 }

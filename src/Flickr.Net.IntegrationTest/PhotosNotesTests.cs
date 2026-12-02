@@ -26,6 +26,8 @@ public class PhotosNotesTests(WireMockFixture fixture) : IClassFixture<WireMockF
 
         using var client = fixture.CreateClient();
         await client.PhotosNotes.DeleteAsync("note-123", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.notes.delete", ("note_id", "note-123"));
     }
 
     [Fact]
@@ -37,5 +39,7 @@ public class PhotosNotesTests(WireMockFixture fixture) : IClassFixture<WireMockF
 
         using var client = fixture.CreateClient();
         await client.PhotosNotes.EditAsync("note-123", 10, 20, 100, 50, "updated note", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.notes.edit", ("note_id", "note-123"), ("note_x", "10"), ("note_y", "20"), ("note_w", "100"), ("note_h", "50"), ("note_text", "updated note"));
     }
 }

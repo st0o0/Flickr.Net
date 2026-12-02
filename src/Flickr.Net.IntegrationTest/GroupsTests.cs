@@ -21,7 +21,9 @@ public class GroupsTests : IClassFixture<WireMockFixture>
         using var client = _fixture.CreateClient();
         var result = await client.Groups.GetInfoAsync("group1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("group1", (string)result.Id);
+        Assert.Equal("Test Group", result.Name);
+        Assert.Equal(100, result.Members);
     }
 
     [Fact]
@@ -44,6 +46,8 @@ public class GroupsTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateAuthenticatedClient();
         await client.Groups.JoinAsync("group1", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.groups.join", ("group_id", "group1"));
     }
 
     [Fact]
@@ -53,5 +57,7 @@ public class GroupsTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateAuthenticatedClient();
         await client.Groups.LeaveAsync("group1", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.groups.leave", ("group_id", "group1"));
     }
 }

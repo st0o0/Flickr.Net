@@ -28,7 +28,9 @@ public class PrefsTests(WireMockFixture fixture) : IClassFixture<WireMockFixture
         using var client = fixture.CreateAuthenticatedClient();
         var result = await client.Prefs.GetGeoPermsAsync(cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("user1", (string)result.Id);
+        Assert.Equal(Enums.GeoPermissionType.Public, result.GeoPermissions);
+        Assert.True(result.ImportGeoExif);
     }
 
     [Fact]

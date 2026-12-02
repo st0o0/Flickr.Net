@@ -13,6 +13,8 @@ public class PhotosMiscTests(WireMockFixture fixture) : IClassFixture<WireMockFi
 
         using var client = fixture.CreateClient();
         await client.PhotosMisc.RotateAsync("photo1", 90, cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.transform.rotate", ("photo_id", "photo1"), ("degrees", "90"));
     }
 
     [Fact]

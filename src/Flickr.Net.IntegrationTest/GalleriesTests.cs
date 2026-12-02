@@ -15,7 +15,10 @@ public class GalleriesTests(WireMockFixture fixture) : IClassFixture<WireMockFix
         using var client = fixture.CreateClient();
         var result = await client.Galleries.GetInfoAsync("gallery1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("gallery1", (string)result.Id);
+        Assert.Equal("http://example.com", result.Url);
+        Assert.Equal("Test Gallery", result.Title.Content);
+        Assert.Equal("desc", result.Description.Content);
     }
 
     [Fact]
@@ -41,6 +44,8 @@ public class GalleriesTests(WireMockFixture fixture) : IClassFixture<WireMockFix
 
         using var client = fixture.CreateClient();
         await client.Galleries.AddPhotoAsync("gallery1", "p1", "Nice photo!", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.galleries.addPhoto", ("gallery_id", "gallery1"), ("photo_id", "p1"), ("comment", "Nice photo!"));
     }
 
     [Fact]

@@ -15,7 +15,8 @@ public class PeopleTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
         using var client = fixture.CreateClient();
         var result = await client.People.FindByEmailAsync("test@example.com", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("user1", (string)result.Id);
+        Assert.Equal("testuser", result.UserName);
     }
 
     [Fact]
@@ -29,7 +30,10 @@ public class PeopleTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
         using var client = fixture.CreateClient();
         var result = await client.People.GetInfoAsync("user1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("user1", result.Nsid);
+        Assert.True(result.IsPro);
+        Assert.Equal("testuser", result.Username.Content);
+        Assert.Equal("Test User", result.Realname.Content);
     }
 
     [Fact]

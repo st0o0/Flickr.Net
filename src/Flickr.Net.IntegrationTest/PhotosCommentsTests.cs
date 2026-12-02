@@ -26,6 +26,8 @@ public class PhotosCommentsTests(WireMockFixture fixture) : IClassFixture<WireMo
 
         using var client = fixture.CreateClient();
         await client.PhotosComments.DeleteCommentAsync("comment-123", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.comments.deleteComment", ("comment_id", "comment-123"));
     }
 
     [Fact]
@@ -37,6 +39,8 @@ public class PhotosCommentsTests(WireMockFixture fixture) : IClassFixture<WireMo
 
         using var client = fixture.CreateClient();
         await client.PhotosComments.EditCommentAsync("comment-123", "updated text", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.comments.editComment", ("comment_id", "comment-123"), ("comment_text", "updated text"));
     }
 
     [Fact]

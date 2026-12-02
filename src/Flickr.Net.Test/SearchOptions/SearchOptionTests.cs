@@ -8,15 +8,15 @@ public class SearchOptionTests
     [Fact]
     public void PartialSearchOptionsToDictionary()
     {
-        var dateTimeNow = DateTime.Now;
+        var uploadDate = new DateTime(2024, 1, 15, 0, 0, 0, DateTimeKind.Utc);
 
         var options = new PartialSearchOptions
         {
             Extras = PhotoSearchExtras.All,
             MaxTakenDate = DateTime.UnixEpoch,
             MinTakenDate = DateTime.UnixEpoch,
-            MaxUploadDate = dateTimeNow,
-            MinUploadDate = dateTimeNow,
+            MaxUploadDate = uploadDate,
+            MinUploadDate = uploadDate,
             Page = 2,
             PerPage = 3,
             PrivacyFilter = PrivacyFilter.PublicPhotos,
@@ -25,12 +25,10 @@ public class SearchOptionTests
 
         var result = options.ToDictionary();
 
-        Assert.NotEmpty(result["min_uploaded_date"]);
-        Assert.Equal(dateTimeNow.ToUnixTimestamp(), result["min_uploaded_date"]);
-        Assert.NotEmpty(result["max_uploaded_date"]);
-        Assert.Equal(dateTimeNow.ToUnixTimestamp(), result["max_uploaded_date"]);
-        Assert.NotEmpty(result["min_taken_date"]);
-        Assert.NotEmpty(result["max_taken_date"]);
+        Assert.Equal("1705276800", result["min_uploaded_date"]);
+        Assert.Equal("1705276800", result["max_uploaded_date"]);
+        Assert.Equal("1970-01-01 00:00:00", result["min_taken_date"]);
+        Assert.Equal("1970-01-01 00:00:00", result["max_taken_date"]);
         Assert.NotEmpty(result["extras"]);
         Assert.NotEmpty(result["sort"]);
         Assert.NotEmpty(result["per_page"]);
@@ -43,15 +41,15 @@ public class SearchOptionTests
     [Fact]
     public void PhotoSearchOptionsToDictionary()
     {
-        var dateTimeNow = DateTime.Now;
+        var uploadDate = new DateTime(2024, 1, 15, 0, 0, 0, DateTimeKind.Utc);
 
         var options = new PhotoSearchOptions
         {
             Extras = PhotoSearchExtras.All,
             MaxTakenDate = DateTime.UnixEpoch,
             MinTakenDate = DateTime.UnixEpoch,
-            MaxUploadDate = dateTimeNow,
-            MinUploadDate = dateTimeNow,
+            MaxUploadDate = uploadDate,
+            MinUploadDate = uploadDate,
             Page = 2,
             PerPage = 3,
             PrivacyFilter = PrivacyFilter.PublicPhotos,
@@ -61,11 +59,11 @@ public class SearchOptionTests
         var result = options.ToDictionary();
 
         Assert.NotEmpty(result["min_upload_date"]);
-        Assert.Equal(dateTimeNow.ToUnixTimestamp(), result["min_upload_date"]);
+        Assert.Equal("1705276800", result["min_upload_date"]);
         Assert.NotEmpty(result["max_upload_date"]);
-        Assert.Equal(dateTimeNow.ToUnixTimestamp(), result["max_upload_date"]);
-        Assert.NotEmpty(result["min_taken_date"]);
-        Assert.NotEmpty(result["max_taken_date"]);
+        Assert.Equal("1705276800", result["max_upload_date"]);
+        Assert.Equal("1970-01-01 00:00:00", result["min_taken_date"]);
+        Assert.Equal("1970-01-01 00:00:00", result["max_taken_date"]);
         Assert.NotEmpty(result["extras"]);
         Assert.NotEmpty(result["sort"]);
         Assert.NotEmpty(result["per_page"]);

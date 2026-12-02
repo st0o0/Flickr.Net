@@ -1,4 +1,5 @@
 using System.Net;
+using System.Web;
 using Flickr.Net.Configuration;
 using WireMock.RequestBuilders;
 using WireMock.ResponseBuilders;
@@ -25,7 +26,7 @@ public sealed class WireMockFixture : IAsyncLifetime
         return ValueTask.CompletedTask;
     }
 
-    public FlickrClient CreateClient(string apiKey = "test-api-key", string? sharedSecret = null)
+    public FlickrClient CreateClient(string apiKey = "test-api-key", string? sharedSecret = null, TimeProvider? timeProvider = null)
     {
         var config = new FlickrConfiguration
         {
@@ -38,7 +39,8 @@ public sealed class WireMockFixture : IAsyncLifetime
             BaseUri = new Uri(ServerUrl + "/services/rest/"),
             UploadUrl = ServerUrl + "/services/upload/",
             ReplaceUrl = ServerUrl + "/services/replace/",
-            AuthUrl = ServerUrl + "/services/auth/"
+            AuthUrl = ServerUrl + "/services/auth/",
+            TimeProvider = timeProvider ?? TimeProvider.System
         };
     }
 
@@ -46,9 +48,10 @@ public sealed class WireMockFixture : IAsyncLifetime
         string apiKey = "test-api-key",
         string sharedSecret = "test-secret",
         string oauthToken = "test-oauth-token",
-        string oauthTokenSecret = "test-oauth-token-secret")
+        string oauthTokenSecret = "test-oauth-token-secret",
+        TimeProvider? timeProvider = null)
     {
-        var client = CreateClient(apiKey, sharedSecret);
+        var client = CreateClient(apiKey, sharedSecret, timeProvider);
         client.FlickrSettings.OAuthAccessToken = oauthToken;
         client.FlickrSettings.OAuthAccessTokenSecret = oauthTokenSecret;
         return client;
@@ -112,4 +115,25 @@ public sealed class WireMockFixture : IAsyncLifetime
     public void Reset() => _server.Reset();
 
     public IReadOnlyList<WireMock.Logging.ILogEntry> LogEntries => _server.LogEntries.ToList();
+
+    /// <summary>
+    /// Asserts that exactly one POST to the REST endpoint was sent for <paramref name="methodName"/>
+    /// and that its form body carries every expected parameter with the given value.
+    /// </summary>
+    public void AssertRestRequest(string methodName, params (string Name, string Value)[] expectedParameters)
+    {
+        var matching = LogEntries
+            .Where(entry => entry.RequestMessage?.Path == "/services/rest/"
+                            && entry.RequestMessage.Method == "POST"
+                            && HttpUtility.ParseQueryString(entry.RequestMessage.Body ?? string.Empty)["method"] == methodName)
+            .ToList();
+
+        var sent = Assert.Single(matching);
+        var form = HttpUtility.ParseQueryString(sent.RequestMessage!.Body!);
+
+        foreach (var (name, value) in expectedParameters)
+        {
+            Assert.Equal(value, form[name]);
+        }
+    }
 }

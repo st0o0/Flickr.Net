@@ -30,7 +30,11 @@ public class PlacesTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
         using var client = fixture.CreateClient();
         var result = await client.Places.FindByLatLonAsync(51.5074, -0.1278, cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        var place = Assert.Single(result.Values);
+        Assert.Equal("abc", place.PlaceId);
+        Assert.Equal("123", place.WoeId);
+        Assert.Equal(7, place.PlaceTypeId);
+        Assert.Equal("London, England", place.Content);
     }
 
     [Fact]
@@ -44,6 +48,9 @@ public class PlacesTests(WireMockFixture fixture) : IClassFixture<WireMockFixtur
         using var client = fixture.CreateClient();
         var result = await client.Places.GetInfoAsync("abc", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("abc", result.PlaceId);
+        Assert.Equal("123", result.WoeId);
+        Assert.Equal("London", result.Name);
+        Assert.Equal("locality", result.PlaceType);
     }
 }

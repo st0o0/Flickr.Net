@@ -27,6 +27,8 @@ public class PhotosLicensesTests(WireMockFixture fixture) : IClassFixture<WireMo
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.PhotosLicenses.SetLicenseAsync("photo1", Enums.LicenseType.AllRightsReserved, cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.licenses.setLicense", ("photo_id", "photo1"), ("license_id", "0"));
     }
 
     [Fact]

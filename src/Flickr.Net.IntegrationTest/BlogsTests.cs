@@ -46,5 +46,7 @@ public class BlogsTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateClient();
         await client.Blogs.PostPhotoAsync("blog1", "photo1", "Title", "Description", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.blogs.postPhoto", ("blog_id", "blog1"), ("photo_id", "photo1"), ("title", "Title"), ("description", "Description"));
     }
 }

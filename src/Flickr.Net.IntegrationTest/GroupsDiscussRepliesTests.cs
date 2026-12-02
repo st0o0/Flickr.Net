@@ -19,6 +19,8 @@ public class GroupsDiscussRepliesTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateAuthenticatedClient();
         await client.GroupsDiscussReplies.AddAsync("topic1", "Hello", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.groups.discuss.replies.add", ("topic_id", "topic1"), ("message", "Hello"));
     }
 
     [Fact]
@@ -28,6 +30,8 @@ public class GroupsDiscussRepliesTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateAuthenticatedClient();
         await client.GroupsDiscussReplies.DeleteAsync("topic1", "reply1", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.groups.discuss.replies.delete", ("topic_id", "topic1"), ("reply_id", "reply1"));
     }
 
     [Fact]
@@ -37,6 +41,8 @@ public class GroupsDiscussRepliesTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateAuthenticatedClient();
         await client.GroupsDiscussReplies.EditAsync("topic1", "reply1", "Updated", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.groups.discuss.replies.edit", ("topic_id", "topic1"), ("reply_id", "reply1"), ("message", "Updated"));
     }
 
     [Fact]
@@ -48,7 +54,8 @@ public class GroupsDiscussRepliesTests : IClassFixture<WireMockFixture>
         using var client = _fixture.CreateClient();
         var result = await client.GroupsDiscussReplies.GetInfoAsync("topic1", "reply1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("reply1", (string)result.Id);
+        Assert.Equal(["test reply"], result.Messages);
     }
 
     [Fact]

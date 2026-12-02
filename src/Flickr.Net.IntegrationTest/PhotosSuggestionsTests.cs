@@ -14,6 +14,8 @@ public class PhotosSuggestionsTests(WireMockFixture fixture) : IClassFixture<Wir
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.PhotosSuggestions.ApproveSuggestionAsync("suggestion1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.suggestions.approveSuggestion", ("suggestion_id", "suggestion1"));
     }
 
     [Fact]
@@ -26,7 +28,7 @@ public class PhotosSuggestionsTests(WireMockFixture fixture) : IClassFixture<Wir
         using var client = fixture.CreateAuthenticatedClient();
         var result = await client.PhotosSuggestions.GetListAsync("photo1", SuggestionStatus.Pending, cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("0", result["total"]);
     }
 
     [Fact]
@@ -38,6 +40,8 @@ public class PhotosSuggestionsTests(WireMockFixture fixture) : IClassFixture<Wir
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.PhotosSuggestions.RejectSuggestionAsync("suggestion1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.suggestions.rejectSuggestion", ("suggestion_id", "suggestion1"));
     }
 
     [Fact]
@@ -49,5 +53,7 @@ public class PhotosSuggestionsTests(WireMockFixture fixture) : IClassFixture<Wir
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.PhotosSuggestions.RemoveSuggestionAsync("suggestion1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.suggestions.removeSuggestion", ("suggestion_id", "suggestion1"));
     }
 }

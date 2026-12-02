@@ -22,6 +22,8 @@ public class FavoritesTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateClient();
         await client.Favorites.AddAsync("photo1", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.favorites.add", ("photo_id", "photo1"));
     }
 
     [Fact]
@@ -33,7 +35,9 @@ public class FavoritesTests : IClassFixture<WireMockFixture>
         using var client = _fixture.CreateClient();
         var result = await client.Favorites.GetContextAsync("photo1", "user1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal(5, result.Count.Content);
+        Assert.Equal("next1", (string)result.NextPhoto!.Id);
+        Assert.Equal("prev1", (string)result.PrevPhoto!.Id);
     }
 
     [Fact]
@@ -68,5 +72,7 @@ public class FavoritesTests : IClassFixture<WireMockFixture>
 
         using var client = _fixture.CreateClient();
         await client.Favorites.RemoveAsync("photo1", cancellationToken: TestContext.Current.CancellationToken);
+
+        _fixture.AssertRestRequest("flickr.favorites.remove", ("photo_id", "photo1"));
     }
 }

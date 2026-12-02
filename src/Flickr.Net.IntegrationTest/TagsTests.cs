@@ -15,7 +15,11 @@ public class TagsTests(WireMockFixture fixture) : IClassFixture<WireMockFixture>
         using var client = fixture.CreateClient();
         var result = await client.Tags.GetClustersAsync("cat", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("cat", result.Source);
+        Assert.Equal(2, result.Total);
+        var cluster = Assert.Single(result.Values);
+        Assert.Equal(5, cluster.Total);
+        Assert.Equal(["kitten", "pet"], cluster.Tags.Select(t => t.Content));
     }
 
     [Fact]
@@ -29,7 +33,7 @@ public class TagsTests(WireMockFixture fixture) : IClassFixture<WireMockFixture>
         using var client = fixture.CreateClient();
         var result = await client.Tags.GetHotListAsync(cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal(["sunset", "nature"], result.Content!.Values.Select(t => t.Content));
     }
 
     [Fact]
@@ -58,6 +62,8 @@ public class TagsTests(WireMockFixture fixture) : IClassFixture<WireMockFixture>
         using var client = fixture.CreateAuthenticatedClient();
         var result = await client.Tags.GetListUserRawAsync(cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        var tag = Assert.Single(result.Values);
+        Assert.Equal("landscape", tag.Clean);
+        Assert.Equal("Landscape", Assert.Single(tag.Raw!).Content);
     }
 }

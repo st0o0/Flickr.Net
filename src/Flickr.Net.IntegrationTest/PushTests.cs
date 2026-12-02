@@ -43,5 +43,7 @@ public class PushTests(WireMockFixture fixture) : IClassFixture<WireMockFixture>
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.Push.UnsubscribeAsync("my_photos", "http://example.com", "sync", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.push.unsubscribe", ("topic", "my_photos"), ("callback", "http://example.com"), ("verify", "sync"));
     }
 }

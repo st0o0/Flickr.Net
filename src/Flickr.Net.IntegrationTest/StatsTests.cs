@@ -4,6 +4,10 @@ namespace Flickr.Net.IntegrationTest;
 
 public class StatsTests(WireMockFixture fixture) : IClassFixture<WireMockFixture>
 {
+    // 2024-01-15T00:00:00Z
+    private static readonly DateTime _statsDate = new(2024, 1, 15, 0, 0, 0, DateTimeKind.Utc);
+    private const string StatsTimestamp = "1705276800";
+
     [Fact]
     public async Task GetPhotoStatsAsync_ReturnsStats()
     {
@@ -13,9 +17,13 @@ public class StatsTests(WireMockFixture fixture) : IClassFixture<WireMockFixture
             """);
 
         using var client = fixture.CreateAuthenticatedClient();
-        var result = await client.Stats.GetPhotoStatsAsync(DateTime.UtcNow, "p1", cancellationToken: TestContext.Current.CancellationToken);
+        var result = await client.Stats.GetPhotoStatsAsync(_statsDate, "p1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal(100, result.Views);
+        Assert.Equal(5, result.Comments);
+        Assert.Equal(10, result.Favorites);
+
+        fixture.AssertRestRequest("flickr.stats.getPhotoStats", ("date", StatsTimestamp), ("photo_id", "p1"));
     }
 
     [Fact]
@@ -23,13 +31,19 @@ public class StatsTests(WireMockFixture fixture) : IClassFixture<WireMockFixture
     {
         fixture.Reset();
         fixture.StubFlickrMethod("flickr.stats.getTotalViews", """
-            {"stat":"ok","stats":{"views":{"total":{"_content":"1000"},"photos":{"_content":"500"},"photostream":{"_content":"300"},"sets":{"_content":"100"},"collections":{"_content":"100"}}}}
+            {"stat":"ok","stats":{"total":{"views":1000},"photos":{"views":500},"photostream":{"views":300},"sets":{"views":100},"collections":{"views":100}}}
             """);
 
         using var client = fixture.CreateAuthenticatedClient();
-        var result = await client.Stats.GetTotalViewsAsync(DateTime.UtcNow, cancellationToken: TestContext.Current.CancellationToken);
+        var result = await client.Stats.GetTotalViewsAsync(_statsDate, cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal(1000, result.Total!.Views);
+        Assert.Equal(500, result.Photos!.Views);
+        Assert.Equal(300, result.Photostream!.Views);
+        Assert.Equal(100, result.Sets!.Views);
+        Assert.Equal(100, result.Collections!.Views);
+
+        fixture.AssertRestRequest("flickr.stats.getTotalViews", ("date", StatsTimestamp));
     }
 
     [Fact]

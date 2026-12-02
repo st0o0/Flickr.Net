@@ -12,6 +12,8 @@ public class TestimonialsTests(WireMockFixture fixture) : IClassFixture<WireMock
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.Testimonials.AddTestimonialAsync("user1", "Great photographer!", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.testimonials.addTestimonial", ("user_id", "user1"), ("testimonial_text", "Great photographer!"));
     }
 
     [Fact]
@@ -37,5 +39,7 @@ public class TestimonialsTests(WireMockFixture fixture) : IClassFixture<WireMock
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.Testimonials.ApproveTestimonialAsync("t1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.testimonials.approveTestimonial", ("testimonial_id", "t1"));
     }
 }

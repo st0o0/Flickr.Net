@@ -15,7 +15,11 @@ public class PhotosetsTests(WireMockFixture fixture) : IClassFixture<WireMockFix
         using var client = fixture.CreateClient();
         var result = await client.Photosets.GetInfoAsync("set1", cancellationToken: TestContext.Current.CancellationToken);
 
-        Assert.NotNull(result);
+        Assert.Equal("set1", (string)result.Id);
+        Assert.Equal("p1", result.Primary);
+        Assert.Equal(10, result.Photos);
+        Assert.Equal("Test Set", result.Title.Content);
+        Assert.Equal("desc", result.Description.Content);
     }
 
     [Fact]
@@ -41,6 +45,8 @@ public class PhotosetsTests(WireMockFixture fixture) : IClassFixture<WireMockFix
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.Photosets.AddPhotoAsync("set1", "p1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photosets.addPhoto", ("photoset_id", "set1"), ("photo_id", "p1"));
     }
 
     [Fact]
@@ -51,6 +57,8 @@ public class PhotosetsTests(WireMockFixture fixture) : IClassFixture<WireMockFix
 
         using var client = fixture.CreateClient();
         await client.Photosets.RemovePhotoAsync("set1", "p1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photosets.removePhoto", ("photoset_id", "set1"), ("photo_id", "p1"));
     }
 
     [Fact]

@@ -13,6 +13,8 @@ public class PhotosPeopleTests(WireMockFixture fixture) : IClassFixture<WireMock
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.PhotosPeople.AddAsync("photo1", "user1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.people.add", ("photo_id", "photo1"), ("user_id", "user1"));
     }
 
     [Fact]
@@ -24,6 +26,8 @@ public class PhotosPeopleTests(WireMockFixture fixture) : IClassFixture<WireMock
 
         using var client = fixture.CreateAuthenticatedClient();
         await client.PhotosPeople.DeleteAsync("photo1", "user1", cancellationToken: TestContext.Current.CancellationToken);
+
+        fixture.AssertRestRequest("flickr.photos.people.delete", ("photo_id", "photo1"), ("user_id", "user1"));
     }
 
     [Fact]
