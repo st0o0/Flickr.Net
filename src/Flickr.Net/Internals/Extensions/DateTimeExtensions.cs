@@ -4,14 +4,14 @@ namespace Flickr.Net.Internals.Extensions;
 
 internal static class DateTimeExtensions
 {
-    private static readonly DateTime UnixStartDate = DateTime.UnixEpoch;
+    private static readonly DateTime _unixStartDate = DateTime.UnixEpoch;
 
     /// <summary>
     /// Converts a <see cref="DateTime"/> object into a unix timestamp number.
     /// </summary>
     /// <param name="date">The date to convert.</param>
     /// <returns>A long for the number of seconds since 1st January 1970, as per unix specification.</returns>
-    public static string ToUnixTimestamp(this DateTime date) => (date - UnixStartDate).TotalSeconds.ToString("0", NumberFormatInfo.InvariantInfo);
+    public static string ToUnixTimestamp(this DateTime date) => (date - _unixStartDate).TotalSeconds.ToString("0", NumberFormatInfo.InvariantInfo);
 
     /// <summary>
     /// Dates the to my sql.

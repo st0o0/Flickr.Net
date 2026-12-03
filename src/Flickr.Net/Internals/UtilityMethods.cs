@@ -12,9 +12,9 @@ namespace Flickr.Net.Internals;
 /// </summary>
 public static class UtilityMethods
 {
-    private static readonly DateTime UnixStartDate = new(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
+    private static readonly DateTime _unixStartDate = new(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
     private const string PhotoUrlFormat = "https://farm{0}.staticflickr.com/{1}/{2}_{3}{4}.{5}";
-    private static readonly char[] separator = ['='];
+    private static readonly char[] _separator = ['='];
 
     /// <summary>
     /// Encodes a URL quesrystring data component.
@@ -33,7 +33,7 @@ public static class UtilityMethods
     /// <returns>A long for the number of seconds since 1st January 1970, as per unix specification.</returns>
     public static string DateToUnixTimestamp(DateTime date)
     {
-        var ts = date - UnixStartDate;
+        var ts = date - _unixStartDate;
         return ts.TotalSeconds.ToString("0", NumberFormatInfo.InvariantInfo);
     }
 
@@ -67,7 +67,7 @@ public static class UtilityMethods
     /// <returns>The <see cref="DateTime"/> object the time represents.</returns>
     public static DateTime UnixTimestampToDate(long timestamp)
     {
-        return UnixStartDate.AddSeconds(timestamp);
+        return _unixStartDate.AddSeconds(timestamp);
     }
 
     internal static void WriteInt32(Stream s, int i)
@@ -326,7 +326,7 @@ public static class UtilityMethods
 
         foreach (var part in parts)
         {
-            var bits = part.Split(separator, 2, StringSplitOptions.RemoveEmptyEntries);
+            var bits = part.Split(_separator, 2, StringSplitOptions.RemoveEmptyEntries);
             dic.Add(bits[0], bits.Length == 1 ? "" : Uri.UnescapeDataString(bits[1]));
         }
 

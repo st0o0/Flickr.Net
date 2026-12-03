@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "snotra": {
+      "command": "snotra",
+      "args": [],
+      "alwaysLoad": true
+    }
+  }
+}

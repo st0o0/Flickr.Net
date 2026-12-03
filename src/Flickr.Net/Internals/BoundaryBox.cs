@@ -8,10 +8,10 @@ namespace Flickr.Net.Internals;
 /// </summary>
 public class BoundaryBox
 {
-    private double minimumLat = -90;
-    private double minimumLon = -180;
-    private double maximumLat = 90;
-    private double maximumLon = 180;
+    private double _minimumLat = -90;
+    private double _minimumLon = -180;
+    private double _maximumLat = 90;
+    private double _maximumLon = 180;
 
     /// <summary>
     /// Default constructor, specifying only the accuracy level.
@@ -138,7 +138,7 @@ public class BoundaryBox
     /// </summary>
     public double MinimumLatitude
     {
-        get => minimumLat;
+        get => _minimumLat;
         init
         {
             if (value is < -90 or > 90)
@@ -146,7 +146,7 @@ public class BoundaryBox
                 throw new ArgumentOutOfRangeException(nameof(value), "Must be between -90 and 90");
             }
             IsSet = true;
-            minimumLat = value;
+            _minimumLat = value;
         }
     }
 
@@ -156,7 +156,7 @@ public class BoundaryBox
     /// </summary>
     public double MinimumLongitude
     {
-        get => minimumLon;
+        get => _minimumLon;
         init
         {
             if (value is < -180 or > 180)
@@ -164,7 +164,7 @@ public class BoundaryBox
                 throw new ArgumentOutOfRangeException(nameof(value), "Must be between -180 and 180");
             }
             IsSet = true;
-            minimumLon = value;
+            _minimumLon = value;
         }
     }
 
@@ -173,7 +173,7 @@ public class BoundaryBox
     /// </summary>
     public double MaximumLatitude
     {
-        get => maximumLat;
+        get => _maximumLat;
         init
         {
             if (value is < -90 or > 90)
@@ -181,7 +181,7 @@ public class BoundaryBox
                 throw new ArgumentOutOfRangeException(nameof(value), "Must be between -90 and 90");
             }
             IsSet = true;
-            maximumLat = value;
+            _maximumLat = value;
         }
     }
 
@@ -190,7 +190,7 @@ public class BoundaryBox
     /// </summary>
     public double MaximumLongitude
     {
-        get => maximumLon;
+        get => _maximumLon;
         init
         {
             if (value is < -180 or > 180)
@@ -198,7 +198,7 @@ public class BoundaryBox
                 throw new ArgumentOutOfRangeException(nameof(value), "Must be between -180 and 180");
             }
             IsSet = true;
-            maximumLon = value;
+            _maximumLon = value;
         }
     }
 
