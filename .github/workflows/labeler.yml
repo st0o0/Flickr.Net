@@ -6,7 +6,7 @@ on:
 
 jobs:
   label:
-    uses: st0o0/github-workflows/.github/workflows/labeler.yml@82c5591754279f557bc9cdb27bc8a0736d8431f1 # v1.2.0
+    uses: st0o0/github-workflows/.github/workflows/labeler.yml@be70b0a365d517782c381eadab81e00f7385dc5a # v1.2.1
     permissions:
       contents: read
       pull-requests: write
