@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   release-please:
-    uses: st0o0/github-workflows/.github/workflows/release-please.yml@82c5591754279f557bc9cdb27bc8a0736d8431f1 # v1.2.0
+    uses: st0o0/github-workflows/.github/workflows/release-please.yml@be70b0a365d517782c381eadab81e00f7385dc5a # v1.2.1
     permissions:
       contents: write
       pull-requests: write
@@ -19,7 +19,7 @@ jobs:
   build:
     needs: release-please
     if: needs.release-please.outputs.release_created == 'true'
-    uses: st0o0/github-workflows/.github/workflows/dotnet-build-nuget.yml@82c5591754279f557bc9cdb27bc8a0736d8431f1 # v1.2.0
+    uses: st0o0/github-workflows/.github/workflows/dotnet-build-nuget.yml@be70b0a365d517782c381eadab81e00f7385dc5a # v1.2.1
     permissions:
       contents: read
     with:
