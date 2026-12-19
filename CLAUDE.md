@@ -35,7 +35,7 @@ Details: `/csharp/coding-standards/`, `/csharp/async-patterns/`, `/csharp/type-d
 
 - `Flickr.Net` — the library (net10.0). Folders: `Configuration`, `Entities`, `Enums`, `Exceptions`, `Extensions`, `Flickrs` (API areas), `Internals`, `SearchOptions`, `Settings`. Entry point: `ServiceCollectionExtensions.cs`. Internals are visible to both test projects.
 - `Flickr.Net.Test` — unit tests (xUnit v3 on Microsoft.Testing.Platform, NSubstitute)
-- `Flickr.Net.IntegrationTest` — integration tests against the real API; needs credentials, don't run by default
+- `Flickr.Net.IntegrationTest` — integration tests against a local WireMock server (`Fixtures/WireMockFixture.cs`); no credentials needed
 
 ## Build & test
 
