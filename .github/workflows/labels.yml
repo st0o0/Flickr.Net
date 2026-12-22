@@ -7,7 +7,7 @@ on:
 
 jobs:
   labels:
-    uses: st0o0/github-workflows/.github/workflows/labels.yml@be70b0a365d517782c381eadab81e00f7385dc5a # v1.2.1
+    uses: st0o0/github-workflows/.github/workflows/labels.yml@b61b182d0296deaf47dc61365a87f9bc5ff3bb22 # v1.2.2
     permissions:
       contents: read
       issues: write
